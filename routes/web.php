@@ -1,6 +1,8 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Models\Pengaduan;
 use App\Http\Controllers\Auth\LoginController;
 // use App\Http\Controllers\Auth\RegisterController; // [REVISI] Register dimatikan
 use App\Http\Controllers\PengaturanAkunController;
@@ -115,6 +117,41 @@ Route::middleware(['auth', 'role:siswa,guru,petugas'])
     ->name('pelapor.')
     ->group(function () {
         Route::get('/dashboard', [PengaduanController::class, 'dashboard'])->name('dashboard');
+
+        // [Web 3 - C3 & C4] Endpoint JSON untuk pencarian & filter asinkron
+        Route::get('/pengaduan/search', function (Request $request) {
+            if ($request->boolean('simulate_error')) {
+                return response()->json(['message' => 'Simulasi gangguan koneksi server.'], 500);
+            }
+
+            $query = Pengaduan::with(['lokasi', 'kategori'])
+                ->where('user_id', auth()->id())
+                ->latest();
+
+            if ($request->filled('q')) {
+                $q = $request->q;
+                $query->where(function ($sub) use ($q) {
+                    $sub->whereHas('lokasi', fn($l) => $l->where('nama_lokasi', 'like', "%{$q}%"))
+                        ->orWhereHas('kategori', fn($k) => $k->where('nama_kategori', 'like', "%{$q}%"));
+                });
+            }
+
+            if ($request->filled('status')) {
+                $query->where('status', $request->status);
+            }
+
+            $data = $query->get()->map(fn($p) => [
+                'id' => $p->id,
+                'tanggal' => $p->created_at->translatedFormat('d M Y'),
+                'lokasi' => $p->lokasi->nama_lokasi ?? '-',
+                'kategori' => $p->kategori->nama_kategori ?? '-',
+                'status' => $p->status,
+                'detail_url' => route('pelapor.pengaduan.show', $p),
+            ]);
+
+            return response()->json(['data' => $data]);
+        })->name('pengaduan.search');
+
         Route::get('/pengaduan/create', [PengaduanController::class, 'create'])->name('pengaduan.create');
         Route::post('/pengaduan', [PengaduanController::class, 'store'])->name('pengaduan.store');
         Route::get('/pengaduan/{pengaduan}', [PengaduanController::class, 'show'])->name('pengaduan.show');
