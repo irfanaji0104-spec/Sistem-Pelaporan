@@ -53,14 +53,23 @@
                 <label for="password" class="block text-sm font-medium text-slate-700 mb-1">
                     Password
                 </label>
-                <input
-                    id="password"
-                    name="password"
-                    type="password"
-                    placeholder="Masukkan password"
-                    autocomplete="current-password"
-                    class="w-full px-3 py-2.5 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition"
-                >
+                <div class="relative">
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        class="w-full px-3 py-2.5 pr-24 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition"
+                    >
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="absolute inset-y-0 right-0 px-3 text-xs font-semibold text-[#1e3a8a] hover:text-[#1e40af] focus:outline-none"
+                    >
+                        Lihat
+                    </button>
+                </div>
                 @error('password')
                     <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                 @enderror
@@ -83,8 +92,19 @@
         {{-- [REVISI] Link ke daftar dihapus karena register dimatikan --}}
 
         <p class="text-center text-xs text-slate-400 mt-4">
-            * Redirect otomatis ke Dashboard sesuai role setelah login.
+            Redirect otomatis ke Dashboard sesuai role setelah login.
         </p>
     </div>
+
+    <script>
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePasswordBtn.addEventListener('click', function () {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+            this.textContent = isPassword ? 'Sembunyikan' : 'Lihat';
+        });
+    </script>
 
 @endsection
