@@ -26,7 +26,7 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('login.post') }}" class="space-y-4" novalidate>
+        <form id="loginForm" method="POST" action="{{ route('login.post') }}" class="space-y-4" novalidate>
             @csrf
 
             {{-- Email / NIS / NIP --}}
@@ -43,6 +43,7 @@
                     autocomplete="username"
                     class="w-full px-3 py-2.5 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition"
                 >
+                <p id="loginError" class="text-xs text-red-600 mt-1 hidden"></p>
                 @error('login')
                     <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                 @enderror
@@ -70,6 +71,7 @@
                         Lihat
                     </button>
                 </div>
+                <p id="passwordError" class="text-xs text-red-600 mt-1 hidden"></p>
                 @error('password')
                     <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                 @enderror
@@ -89,14 +91,13 @@
             </button>
         </form>
 
-        {{-- [REVISI] Link ke daftar dihapus karena register dimatikan --}}
-
         <p class="text-center text-xs text-slate-400 mt-4">
             Redirect otomatis ke Dashboard sesuai role setelah login.
         </p>
     </div>
 
     <script>
+        // C1: Toggle Show/Hide Password
         const togglePasswordBtn = document.getElementById('togglePassword');
         const passwordInput = document.getElementById('password');
 
@@ -104,6 +105,48 @@
             const isPassword = passwordInput.getAttribute('type') === 'password';
             passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
             this.textContent = isPassword ? 'Sembunyikan' : 'Lihat';
+        });
+
+        // C2: Validasi Client-Side Sebelum Submit
+        const loginForm = document.getElementById('loginForm');
+        const loginInput = document.getElementById('login');
+        const loginError = document.getElementById('loginError');
+        const passwordError = document.getElementById('passwordError');
+
+        loginForm.addEventListener('submit', function (e) {
+            let isValid = true;
+
+            // Reset pesan error dan border
+            loginError.classList.add('hidden');
+            passwordError.classList.add('hidden');
+            loginInput.classList.remove('border-red-500');
+            passwordInput.classList.remove('border-red-500');
+
+            // Cek kolom Email / NIS / NIP
+            if (loginInput.value.trim() === '') {
+                loginError.textContent = 'Email, NIS, atau NIP wajib diisi sebelum masuk.';
+                loginError.classList.remove('hidden');
+                loginInput.classList.add('border-red-500');
+                isValid = false;
+            }
+
+            // Cek kolom Password
+            if (passwordInput.value.trim() === '') {
+                passwordError.textContent = 'Password wajib diisi.';
+                passwordError.classList.remove('hidden');
+                passwordInput.classList.add('border-red-500');
+                isValid = false;
+            } else if (passwordInput.value.length < 6) {
+                passwordError.textContent = 'Password minimal terdiri dari 6 karakter.';
+                passwordError.classList.remove('hidden');
+                passwordInput.classList.add('border-red-500');
+                isValid = false;
+            }
+
+            // Tahan pengiriman form ke server jika tidak valid
+            if (!isValid) {
+                e.preventDefault();
+            }
         });
     </script>
 
