@@ -40,6 +40,7 @@
                         @endforeach
                     </select>
                     @error('lokasi_id') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
+                    <p id="err-lokasi_id" class="hidden text-xs text-red-600 mt-1"></p>
                 </div>
 
                 {{-- Kategori --}}
@@ -57,6 +58,7 @@
                         @endforeach
                     </select>
                     @error('kategori_id') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
+                    <p id="err-kategori_id" class="hidden text-xs text-red-600 mt-1"></p>
                 </div>
 
                 {{-- Deskripsi --}}
@@ -68,6 +70,7 @@
                               placeholder="Jelaskan kerusakan secara detail: apa yang rusak, seberapa parah, sudah berapa lama, dll."
                               class="w-full px-3 py-2.5 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1e3a8a] focus:ring-2 focus:ring-blue-100 outline-none transition resize-y">{{ old('deskripsi') }}</textarea>
                     @error('deskripsi') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
+                    <p id="err-deskripsi" class="hidden text-xs text-red-600 mt-1"></p>
                 </div>
 
                 {{-- Upload foto --}}
@@ -102,6 +105,7 @@
                     </div>
 
                     @error('foto_bukti') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
+                    <p id="err-foto_bukti" class="hidden text-xs text-red-600 mt-1"></p>
                 </div>
 
             </div>
@@ -153,30 +157,126 @@
 
 @push('scripts')
 <script>
-    // Preview foto saat dipilih
+    const form = document.getElementById('form-pengaduan');
     const input = document.getElementById('foto_bukti');
     const preview = document.getElementById('foto-preview');
     const placeholder = document.getElementById('foto-placeholder');
     const fileNameEl = document.getElementById('file-name');
+    const MAX_SIZE = 2 * 1024 * 1024; // 2MB
 
+    // ===== C2: VALIDASI CLIENT-SIDE =====
+    function showError(field, message) {
+        const el = document.getElementById(field);
+        const err = document.getElementById('err-' + field);
+        if (el) {
+            el.classList.add('border-red-500', 'bg-red-50');
+            // Inline style agar warna merah pasti menang dari class border-slate-300
+            el.style.borderColor = '#dc2626';
+            el.style.backgroundColor = '#fef2f2';
+        }
+        if (err) {
+            err.textContent = message;
+            err.classList.remove('hidden');
+        }
+    }
+
+    function clearError(field) {
+        const el = document.getElementById(field);
+        const err = document.getElementById('err-' + field);
+        if (el) {
+            el.classList.remove('border-red-500', 'bg-red-50');
+            el.style.borderColor = '';
+            el.style.backgroundColor = '';
+        }
+        if (err) {
+            err.textContent = '';
+            err.classList.add('hidden');
+        }
+    }
+
+    function validateFoto() {
+        const file = input.files[0];
+        if (!file) {
+            showError('foto_bukti', 'Foto bukti kerusakan wajib diambil atau dipilih.');
+            return false;
+        }
+        if (!file.type.startsWith('image/')) {
+            showError('foto_bukti', 'File harus berupa gambar (JPG/PNG).');
+            return false;
+        }
+        if (file.size > MAX_SIZE) {
+            showError('foto_bukti', 'Ukuran file melebihi 2MB. Silakan pilih file lain.');
+            return false;
+        }
+        return true;
+    }
+
+    function validateForm() {
+        let valid = true;
+        let firstInvalid = null;
+
+        const lokasi = document.getElementById('lokasi_id');
+        const kategori = document.getElementById('kategori_id');
+        const deskripsi = document.getElementById('deskripsi');
+
+        if (!lokasi.value) {
+            showError('lokasi_id', 'Lokasi / ruangan belum dipilih.');
+            firstInvalid = firstInvalid || lokasi;
+            valid = false;
+        } else {
+            clearError('lokasi_id');
+        }
+
+        if (!kategori.value) {
+            showError('kategori_id', 'Kategori kerusakan belum dipilih.');
+            firstInvalid = firstInvalid || kategori;
+            valid = false;
+        } else {
+            clearError('kategori_id');
+        }
+
+        if (!deskripsi.value.trim()) {
+            showError('deskripsi', 'Deskripsi kerusakan wajib diisi.');
+            firstInvalid = firstInvalid || deskripsi;
+            valid = false;
+        } else if (deskripsi.value.trim().length < 10) {
+            showError('deskripsi', 'Deskripsi terlalu singkat, minimal 10 karakter.');
+            firstInvalid = firstInvalid || deskripsi;
+            valid = false;
+        } else {
+            clearError('deskripsi');
+        }
+
+        if (!validateFoto()) {
+            firstInvalid = firstInvalid || input;
+            valid = false;
+        } else {
+            clearError('foto_bukti');
+        }
+
+        if (firstInvalid) firstInvalid.focus();
+        return valid;
+    }
+
+    // Hapus pesan error begitu pengguna memperbaiki input
+    ['lokasi_id', 'kategori_id', 'deskripsi'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', () => clearError(id));
+        if (el) el.addEventListener('change', () => clearError(id));
+    });
+
+    // ===== C1: PREVIEW FOTO TANPA RELOAD =====
     input.addEventListener('change', function () {
+        clearError('foto_bukti');
+
         const file = this.files[0];
         if (!file) return;
 
-        // Validasi client-side
-        if (file.size > 2 * 1024 * 1024) {
-            alert('Ukuran file melebihi 2MB. Silakan pilih file lain.');
+        if (!validateFoto()) {
             this.value = '';
             return;
         }
 
-        if (!file.type.startsWith('image/')) {
-            alert('Hanya diperbolehkan mengambil atau mengupload gambar.');
-            this.value = '';
-            return;
-        }
-
-        // Tampilkan preview
         const reader = new FileReader();
         reader.onload = e => {
             preview.src = e.target.result;
@@ -185,12 +285,16 @@
         };
         reader.readAsDataURL(file);
 
-        // Jika langsung dari kamera, biasanya format namanya ribet, jadi disederhanakan
         fileNameEl.textContent = 'Foto terlampir (' + (file.size / 1024).toFixed(0) + ' KB)';
     });
 
-    // Cegah double submit
-    document.getElementById('form-pengaduan').addEventListener('submit', function () {
+    // Cegah submit jika validasi gagal, lalu tampilkan status loading
+    form.addEventListener('submit', function (e) {
+        if (!validateForm()) {
+            e.preventDefault();
+            return;
+        }
+
         const btn = document.getElementById('btn-kirim');
         btn.disabled = true;
         btn.textContent = 'MENGIRIM...';
