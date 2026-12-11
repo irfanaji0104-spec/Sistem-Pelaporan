@@ -81,10 +81,10 @@ Alur:
 
 ## 2. Video demo
 
-| File | Isi |
-|---|---|
-| `bukti/video-c2-validasi-form.webm` | Klik **KIRIM PENGADUAN** dengan form kosong → 4 pesan error merah muncul, halaman tidak pindah. Lalu lokasi, kategori, dan deskripsi diisi → pesan error hilang satu per satu, tinggal error foto. |
-| `bukti/video-c3-c4-dashboard.webm` | Klik **Tes Error** → state error "Gagal Memuat Data" + tombol Coba Lagi. Klik Coba Lagi → tabel terisi lagi dari server. Ketik `zzz` → state empty "Data pengaduan tidak ditemukan". Ketik `Perpustakaan` → tabel terisi 1 baris hasil pencarian. |
+| File | Isi | Unduh |
+|---|---|---|
+| `bukti/video-c2-validasi-form.webm` | Klik **KIRIM PENGADUAN** dengan form kosong → 4 pesan error merah muncul, halaman tidak pindah. Lalu lokasi, kategori, dan deskripsi diisi → pesan error hilang satu per satu, tinggal error foto. | [unduh video C2](https://raw.githubusercontent.com/irfanaji0104-spec/Sistem-Pelaporan/main/bukti/video-c2-validasi-form.webm) |
+| `bukti/video-c3-c4-dashboard.webm` | Klik **Tes Error** → state error "Gagal Memuat Data" + tombol Coba Lagi. Klik Coba Lagi → tabel terisi lagi dari server. Ketik `zzz` → state empty "Data pengaduan tidak ditemukan". Ketik `Perpustakaan` → tabel terisi 1 baris hasil pencarian. | [unduh video C3/C4](https://raw.githubusercontent.com/irfanaji0104-spec/Sistem-Pelaporan/main/bukti/video-c3-c4-dashboard.webm) |
 
 Bukti pendukung dari log browser saat perekaman:
 
@@ -95,8 +95,11 @@ GET /pelapor/pengaduan/search?q=zzz&status=&simulate_error=0 → 200 (Fetch)
 GET /pelapor/pengaduan/search?q=Perpustakaan&status=&simulate_error=0 → 200 (Fetch)
 ```
 
-Video berformat `.webm` (bisa diputar di Chrome/Edge/VLC).
-Screenshot C2: `bukti-c2-validasi.png`.
+Video berformat `.webm` (bisa diputar di Chrome/Edge/VLC). Halaman GitHub tidak memutar video langsung; klik tautan **unduh** di tabel di atas.
+
+Screenshot C2 (4 pesan error merah saat form kosong dikirim):
+
+![Screenshot validasi C2](https://raw.githubusercontent.com/irfanaji0104-spec/Sistem-Pelaporan/main/bukti-c2-validasi.png)
 
 ---
 
@@ -108,5 +111,3 @@ cb905e0  feat: tambah pencarian asinkron fetch API dan state loading/empty/error
 185b79d  feat: tambah validasi client-side JavaScript pada form login
 60f031d  feat: tambah fitur show/hide password pada halaman login
 ```
-
-Catatan: commit `9b70c3d` baru tersimpan di komputer (belum di-push). Link GitHub di atas baru bisa dibuka setelah commit itu di-push ke `main`.
