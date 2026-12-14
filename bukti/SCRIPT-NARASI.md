@@ -23,6 +23,15 @@ Video ini **belum ada narasi suara**. Rekam suara kamu sendiri sambil memutar vi
 | 4:10 | Kode `showError()`/`clearError()` dan alasan memakai inline style |
 | 4:22 | Kode `fetchPengaduan()` dan state loading, error, empty |
 
+## Kalimat "Satu keputusan teknis" (wajib diucapkan, 2–4 kalimat)
+
+Ucapkan salah satu saat bagian kode tampil di layar (4:10–4:43).
+
+- **Interaksi (C1):** "Interaksi: saya menaruh pratinjau foto di listener `change`, dan hasil `FileReader` langsung ditulis ke `src` gambar. Saya pilih cara ini karena foto bisa dilihat sebelum diunggah. Keadaan ada foto atau belum saya simpan sebagai class `hidden` di DOM, jadi tampilan selalu sama dengan keadaan sebenarnya. Saya pastikan dengan memilih foto: gambar muncul dan alamat halaman tidak berubah."
+- **Validasi (C2):** "Validasi: `validateForm()` berjalan di listener `submit` dan memanggil `e.preventDefault()` saat ada isian salah, jadi tidak ada request ke server. Saya pakai inline style untuk border merah karena class Tailwind abu-abu menang atas class merah. Pemeriksaan di browser hanya untuk umpan balik cepat; server tetap memeriksa ulang, karena JavaScript bisa dimatikan. Saya pastikan lewat tab Network: form kosong tidak menghasilkan request."
+- **Data (C3):** "Data: saya memanggil `fetchPengaduan()` dari listener `input` dengan debounce 300 milidetik, supaya satu ketikan tidak menjadi satu permintaan. Data diambil ulang setiap filter berubah, bukan disimpan di cache, karena status bisa berubah kapan saja. Hasil JSON dipetakan ke baris tabel lewat `innerHTML`. Saya pastikan di tab Network: setiap pencarian muncul satu permintaan 200, dan tabel ikut berubah."
+- **Keadaan (C4):** "Keadaan: ketiga keadaan ditangani di satu fungsi. Loading tampil lebih dulu, lalu data kosong, galat, atau tabel, dan ketiganya disembunyikan di awal permintaan supaya tidak tampil bersamaan. Galat saya uji dengan tombol Tes Error yang meminta server membalas 500, jadi tidak perlu mematikan jaringan. Saya pastikan dengan mengetik zzz, klik Tes Error, lalu Coba Lagi."
+
 ## Naskah
 
 **0:00 — Pembuka**
@@ -63,6 +72,7 @@ Video ini **belum ada narasi suara**. Rekam suara kamu sendiri sambil memutar vi
 
 ## Catatan sebelum dikumpulkan
 
+0. Rekam tambahan 30–45 detik dengan panel DevTools terbuka, karena perekam browser tidak ikut merekam DevTools: F12 → tab **Network** → klik **KIRIM PENGADUAN** saat form kosong (tidak ada request) → isi form dengan benar → klik kirim (muncul request `POST`). Sambungkan klip ini di akhir video, lalu sebut menitnya untuk C2 dan C3.
 1. Unggah video ke YouTube sebagai **Unlisted**, atau ke Google Drive dengan akses **siapa saja yang punya tautan**. File `.mp4` ini bisa langsung diunggah.
 2. Tempel tautannya di formulir, dan isi kolom menit sesuai tabel di atas.
 3. Tidak ada kata sandi, token, atau kunci yang tampil di video. Password diketik dan tersamar. Data di layar hanya lokasi, kategori, tanggal, dan status; tidak ada nama orang lain, alamat, atau nomor layanan.
