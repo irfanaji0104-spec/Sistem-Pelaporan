@@ -5,7 +5,7 @@
 @section('content')
 
     {{-- Breadcrumb --}}
-    <nav class="text-xs text-slate-500 mb-3">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-3">
         <a href="{{ route('pelapor.dashboard') }}" class="hover:text-slate-700">Dashboard</a>
         <span class="mx-1">/</span>
         <span class="text-slate-700 font-medium">Ajukan Pengaduan Baru</span>
@@ -17,7 +17,8 @@
     <x-alert type="error" />
 
     <form method="POST" action="{{ route('pelapor.pengaduan.store') }}"
-          enctype="multipart/form-data" id="form-pengaduan" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          enctype="multipart/form-data" id="form-pengaduan" novalidate
+          class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         @csrf
 
         {{-- ================= KOLOM KIRI: FORM ================= --}}
@@ -30,7 +31,8 @@
                     <label for="lokasi_id" class="block text-sm font-medium text-slate-700 mb-1">
                         Pilih Lokasi / Ruangan <span class="text-red-500">*</span>
                     </label>
-                    <select id="lokasi_id" name="lokasi_id"
+                    <select id="lokasi_id" name="lokasi_id" aria-required="true"
+                            aria-describedby="err-lokasi_id"
                             class="w-full px-3 py-2.5 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1e3a8a] focus:ring-2 focus:ring-blue-100 outline-none transition">
                         <option value="">-- Pilih Lokasi / Ruangan --</option>
                         @foreach ($lokasi as $l)
@@ -40,7 +42,7 @@
                         @endforeach
                     </select>
                     @error('lokasi_id') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
-                    <p id="err-lokasi_id" class="hidden text-xs text-red-600 mt-1"></p>
+                    <p id="err-lokasi_id" role="alert" class="hidden text-xs text-red-600 mt-1"></p>
                 </div>
 
                 {{-- Kategori --}}
@@ -48,7 +50,8 @@
                     <label for="kategori_id" class="block text-sm font-medium text-slate-700 mb-1">
                         Pilih Kategori Kerusakan <span class="text-red-500">*</span>
                     </label>
-                    <select id="kategori_id" name="kategori_id"
+                    <select id="kategori_id" name="kategori_id" aria-required="true"
+                            aria-describedby="err-kategori_id"
                             class="w-full px-3 py-2.5 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1e3a8a] focus:ring-2 focus:ring-blue-100 outline-none transition">
                         <option value="">-- Pilih Kategori Kerusakan --</option>
                         @foreach ($kategori as $k)
@@ -58,7 +61,7 @@
                         @endforeach
                     </select>
                     @error('kategori_id') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
-                    <p id="err-kategori_id" class="hidden text-xs text-red-600 mt-1"></p>
+                    <p id="err-kategori_id" role="alert" class="hidden text-xs text-red-600 mt-1"></p>
                 </div>
 
                 {{-- Deskripsi --}}
@@ -66,16 +69,17 @@
                     <label for="deskripsi" class="block text-sm font-medium text-slate-700 mb-1">
                         Deskripsi Kerusakan <span class="text-red-500">*</span>
                     </label>
-                    <textarea id="deskripsi" name="deskripsi" rows="5"
+                    <textarea id="deskripsi" name="deskripsi" rows="5" aria-required="true"
+                              aria-describedby="err-deskripsi"
                               placeholder="Jelaskan kerusakan secara detail: apa yang rusak, seberapa parah, sudah berapa lama, dll."
                               class="w-full px-3 py-2.5 text-sm rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1e3a8a] focus:ring-2 focus:ring-blue-100 outline-none transition resize-y">{{ old('deskripsi') }}</textarea>
                     @error('deskripsi') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
-                    <p id="err-deskripsi" class="hidden text-xs text-red-600 mt-1"></p>
+                    <p id="err-deskripsi" role="alert" class="hidden text-xs text-red-600 mt-1"></p>
                 </div>
 
                 {{-- Upload foto --}}
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1">
+                    <label for="foto_bukti" class="block text-sm font-medium text-slate-700 mb-1">
                         Ambil Foto Bukti Kerusakan <span class="text-red-500">*</span>
                     </label>
 
@@ -92,7 +96,8 @@
                         <div class="flex-1 min-w-0">
                             {{-- [REVISI] Menambahkan atribut capture="environment" agar HP langsung membuka kamera --}}
                             <input type="file" id="foto_bukti" name="foto_bukti"
-                                   accept="image/*" capture="environment" class="hidden">
+                                   accept="image/*" capture="environment" aria-required="true"
+                                   aria-describedby="file-name err-foto_bukti" class="hidden">
                             <button type="button" onclick="document.getElementById('foto_bukti').click()"
                                     class="px-4 py-2 bg-white border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50 transition shadow-sm inline-flex items-center gap-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -105,7 +110,7 @@
                     </div>
 
                     @error('foto_bukti') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
-                    <p id="err-foto_bukti" class="hidden text-xs text-red-600 mt-1"></p>
+                    <p id="err-foto_bukti" role="alert" class="hidden text-xs text-red-600 mt-1"></p>
                 </div>
 
             </div>
@@ -169,6 +174,7 @@
         const el = document.getElementById(field);
         const err = document.getElementById('err-' + field);
         if (el) {
+            el.setAttribute('aria-invalid', 'true');
             el.classList.add('border-red-500', 'bg-red-50');
             // Inline style agar warna merah pasti menang dari class border-slate-300
             el.style.borderColor = '#dc2626';
@@ -184,6 +190,7 @@
         const el = document.getElementById(field);
         const err = document.getElementById('err-' + field);
         if (el) {
+            el.removeAttribute('aria-invalid');
             el.classList.remove('border-red-500', 'bg-red-50');
             el.style.borderColor = '';
             el.style.backgroundColor = '';
