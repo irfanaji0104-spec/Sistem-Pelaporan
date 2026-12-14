@@ -81,6 +81,16 @@ Alur:
 
 ## 2. Video demo
 
+Video utama untuk dikumpulkan (4 menit 43 detik, rekaman layar asli, tanpa suara):
+
+| File | Isi | Unduh |
+|---|---|---|
+| `bukti/video-demo-c1-c4.mp4` | Alur lengkap: pembuka (nama karya dan masalah), login akun contoh, dashboard, pencarian tanpa reload, state loading dan data kosong, server galat 500 lalu Coba Lagi, kirim form kosong (4 pesan error), perbaikan isian satu per satu, pratinjau foto, lalu bagian kode kunci beserta alasannya. Daftar menit ada di `bukti/SCRIPT-NARASI.md`. | [unduh video utama](https://raw.githubusercontent.com/irfanaji0104-spec/Sistem-Pelaporan/main/bukti/video-demo-c1-c4.mp4) |
+
+Narasi belum direkam. Naskah per menit ada di [`bukti/SCRIPT-NARASI.md`](bukti/SCRIPT-NARASI.md); unggah hasilnya ke YouTube (Unlisted) atau Google Drive (akses siapa saja yang punya tautan).
+
+Rekaman pendek pendukung (30–40 detik):
+
 | File | Isi | Unduh |
 |---|---|---|
 | `bukti/video-c2-validasi-form.webm` | Klik **KIRIM PENGADUAN** dengan form kosong → 4 pesan error merah muncul, halaman tidak pindah. Lalu lokasi, kategori, dan deskripsi diisi → pesan error hilang satu per satu, tinggal error foto. | [unduh video C2](https://raw.githubusercontent.com/irfanaji0104-spec/Sistem-Pelaporan/main/bukti/video-c2-validasi-form.webm) |
