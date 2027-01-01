@@ -28,10 +28,16 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($users as $u) {
-            User::updateOrCreate(
-                ['email' => $u['email']],
-                array_merge($u, ['password' => $password])
-            );
+            $user = User::firstOrNew(['email' => $u['email']]);
+            $user->fill($u);
+
+            // Only set the default password for new accounts, so a changed
+            // password is kept when the app redeploys.
+            if (! $user->exists) {
+                $user->password = $password;
+            }
+
+            $user->save();
         }
     }
 }

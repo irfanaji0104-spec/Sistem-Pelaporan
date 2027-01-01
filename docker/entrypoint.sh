@@ -45,6 +45,18 @@ export APP_ENV APP_DEBUG LOG_CHANNEL
 
 mkdir -p storage/app/public storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
 
+# Hosts with managed databases (e.g. EthioDeploy addons) inject DATABASE_URL.
+# Map it to Laravel's DB settings so the app uses MySQL instead of SQLite.
+if [ -n "$DATABASE_URL" ]; then
+  case "$DATABASE_URL" in
+    mysql://*|mysql2://*|mariadb://*) : "${DB_CONNECTION:=mysql}" ;;
+    postgres://*|postgresql://*) : "${DB_CONNECTION:=pgsql}" ;;
+  esac
+  : "${DB_URL:=$DATABASE_URL}"
+  export DB_CONNECTION DB_URL
+  echo "Using database from DATABASE_URL (connection: ${DB_CONNECTION:-default})."
+fi
+
 # SQLite fallback: make sure the database file exists.
 if [ -z "$DB_CONNECTION" ] || [ "$DB_CONNECTION" = "sqlite" ]; then
   DB_FILE="${DB_DATABASE:-database/database.sqlite}"
