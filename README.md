@@ -43,4 +43,4 @@ EthioDeploy gratis, tidak minta kartu, dan otomatis deploy ulang tiap push ke `m
 3. Opsional: di **Settings → Environment** isi `APP_URL=https://<nama-proyek>.ethiodeploy.app`.
 4. Klik **Deploy**. Situs aktif di `https://<nama-proyek>.ethiodeploy.app`.
 
-Catatan: plan Free tidur setelah 30 menit tanpa pengunjung (pengunjung berikutnya menunggu beberapa detik), RAM 256 MB, dan data SQLite hilang tiap deploy. Untuk data permanen, tambahkan addon MySQL (gratis 512 MB) lalu isi env `DB_CONNECTION=mysql` dan `DB_URL=<connection URL dari addon>`.\n
+Catatan: plan Free tidur setelah 30 menit tanpa pengunjung (pengunjung berikutnya menunggu beberapa detik), RAM 256 MB, dan data SQLite hilang tiap deploy. Untuk data permanen, tambahkan addon MySQL (gratis 512 MB) lalu isi env `DB_CONNECTION=mysql` dan `DB_URL=<connection URL dari addon>`.
