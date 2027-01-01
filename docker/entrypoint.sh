@@ -10,6 +10,17 @@ sed -ri "s/:80>/:${PORT}>/" /etc/apache2/sites-available/000-default.conf
 echo "ServerName localhost" > /etc/apache2/conf-available/servername.conf
 a2enconf servername >/dev/null
 
+# Keep the Apache memory footprint small (free hosts give 256 MB RAM).
+cat > /etc/apache2/mods-available/mpm_prefork.conf <<'MPM'
+<IfModule mpm_prefork_module>
+    StartServers             2
+    MinSpareServers          1
+    MaxSpareServers          3
+    MaxRequestWorkers        10
+    MaxConnectionsPerChild   500
+</IfModule>
+MPM
+
 # Render sets RENDER_EXTERNAL_URL; use it as APP_URL when APP_URL is empty.
 if [ -n "$RENDER_EXTERNAL_URL" ] && [ -z "$APP_URL" ]; then
   export APP_URL="$RENDER_EXTERNAL_URL"

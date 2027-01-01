@@ -36,6 +36,6 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction \
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
-EXPOSE 10000
+EXPOSE 3000
 
 CMD ["/usr/local/bin/entrypoint.sh"]

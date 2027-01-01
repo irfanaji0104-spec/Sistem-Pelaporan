@@ -35,10 +35,12 @@ Data bawaan:
 
 Akun demo (dari seeder, password `password`): `bu.ratna@smkn5ska.sch.id` (admin), `siti.a@smkn5ska.sch.id` (siswa), `sari@smkn5ska.sch.id` (guru).
 
-### Alternatif tanpa kartu: Back4App Containers
+### Alternatif tanpa kartu: EthioDeploy
 
-Back4App Containers gratis dan tidak minta kartu. Dockerfile di repo ini langsung dipakai, tanpa env var wajib.
-1. Daftar di https://www.back4app.com (login dengan GitHub).
-2. Buka menu **Containers** → **New App** → **Deploy from GitHub**, izinkan akses repo `Sistem-Pelaporan`.
-3. Pilih repo, branch `main`, root `/`, biarkan Dockerfile terdeteksi otomatis. Isi **Health check** dengan `/up` dan pastikan **Auto deployment** aktif.
-4. Klik **Create App**. Setiap push ke `main` otomatis deploy ulang.
+EthioDeploy gratis, tidak minta kartu, dan otomatis deploy ulang tiap push ke `main`. Dockerfile di repo ini langsung dipakai.
+1. Buka https://ethiodeploy.com/login, masuk dengan GitHub, lalu izinkan akses ke repo `Sistem-Pelaporan`.
+2. Klik **New Project**, pilih repo tersebut dan branch `main`. Biarkan Builder di **Auto** (Dockerfile terdeteksi).
+3. Opsional: di **Settings → Environment** isi `APP_URL=https://<nama-proyek>.ethiodeploy.app`.
+4. Klik **Deploy**. Situs aktif di `https://<nama-proyek>.ethiodeploy.app`.
+
+Catatan: plan Free tidur setelah 30 menit tanpa pengunjung (pengunjung berikutnya menunggu beberapa detik), RAM 256 MB, dan data SQLite hilang tiap deploy. Untuk data permanen, tambahkan addon MySQL (gratis 512 MB) lalu isi env `DB_CONNECTION=mysql` dan `DB_URL=<connection URL dari addon>`.\n
