@@ -19,3 +19,18 @@ Aplikasi web manajemen pengaduan fasilitas sekolah berbasis Laravel — memfasil
    ```bash
    git clone [https://github.com/irfanaji0104-spec/Sistem-Pelaporan.git](https://github.com/irfanaji0104-spec/Sistem-Pelaporan.git)
    cd Sistem-Pelaporan
+
+## Deploy Otomatis (Render)
+
+Repo ini sudah berisi `render.yaml` + `Dockerfile`. Setiap `git push` ke branch `main` otomatis membangun ulang dan men-deploy ulang aplikasi.
+
+Langkah sekali saja:
+1. Buka https://dashboard.render.com/blueprints lalu pilih **New Blueprint Instance**.
+2. Pilih repo GitHub `irfanaji0104-spec/Sistem-Pelaporan`, branch `main`.
+3. Klik **Apply**. Render akan membuat web service `spss-pengaduan` (plan Free, region Singapore).
+
+Data bawaan:
+- Default memakai SQLite (isi data kembali ke awal setiap deploy/restart).
+- Untuk data permanen, tambahkan environment variable di Render: `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` (mis. TiDB Cloud), lalu impor `spss_db.sql` ke database itu dan ubah `SEED_DATABASE` menjadi `false`.
+
+Akun demo (dari seeder, password `password`): `bu.ratna@smkn5ska.sch.id` (admin), `siti.a@smkn5ska.sch.id` (siswa), `sari@smkn5ska.sch.id` (guru).
