@@ -20,6 +20,18 @@ if [ -n "$APP_KEY" ] && [ "${APP_KEY#base64:}" = "$APP_KEY" ]; then
   export APP_KEY="base64:${APP_KEY}"
 fi
 
+# Hosts that do not provide APP_KEY (e.g. Back4App): make one for this container.
+if [ -z "$APP_KEY" ]; then
+  export APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')"
+  echo "APP_KEY not set; generated a temporary key for this container."
+fi
+
+# Sensible defaults for hosts without a blueprint (e.g. Back4App).
+: "${APP_ENV:=production}"
+: "${APP_DEBUG:=false}"
+: "${LOG_CHANNEL:=stderr}"
+export APP_ENV APP_DEBUG LOG_CHANNEL
+
 mkdir -p storage/app/public storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
 
 # SQLite fallback: make sure the database file exists.
@@ -39,8 +51,8 @@ php artisan storage:link --force >/dev/null 2>&1 || true
 
 php artisan migrate --force
 
-# Seed master data (idempotent: updateOrCreate only).
-if [ "$SEED_DATABASE" = "true" ]; then
+# Seed master data (idempotent: updateOrCreate only). Set SEED_DATABASE=false to skip.
+if [ "${SEED_DATABASE:-true}" != "false" ]; then
   for seeder in UserSeeder KategoriSeeder LokasiSeeder PetugasSeeder; do
     php artisan db:seed --class="Database\\Seeders\\${seeder}" --force
   done

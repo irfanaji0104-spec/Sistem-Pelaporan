@@ -34,3 +34,11 @@ Data bawaan:
 - Untuk data permanen, tambahkan environment variable di Render: `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` (mis. TiDB Cloud), lalu impor `spss_db.sql` ke database itu dan ubah `SEED_DATABASE` menjadi `false`.
 
 Akun demo (dari seeder, password `password`): `bu.ratna@smkn5ska.sch.id` (admin), `siti.a@smkn5ska.sch.id` (siswa), `sari@smkn5ska.sch.id` (guru).
+
+### Alternatif tanpa kartu: Back4App Containers
+
+Back4App Containers gratis dan tidak minta kartu. Dockerfile di repo ini langsung dipakai, tanpa env var wajib.
+1. Daftar di https://www.back4app.com (login dengan GitHub).
+2. Buka menu **Containers** → **New App** → **Deploy from GitHub**, izinkan akses repo `Sistem-Pelaporan`.
+3. Pilih repo, branch `main`, root `/`, biarkan Dockerfile terdeteksi otomatis. Isi **Health check** dengan `/up` dan pastikan **Auto deployment** aktif.
+4. Klik **Create App**. Setiap push ke `main` otomatis deploy ulang.
