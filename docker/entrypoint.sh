@@ -70,6 +70,10 @@ if [ "${SEED_DATABASE:-true}" != "false" ]; then
 fi
 
 php artisan config:cache
+
+# SQLite files created by root during migrate must be writable by Apache (www-data).
+chown -R www-data:www-data database storage bootstrap/cache
+
 php artisan view:cache
 
 exec apache2-foreground
