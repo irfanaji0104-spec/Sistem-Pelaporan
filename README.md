@@ -44,3 +44,21 @@ EthioDeploy gratis, tidak minta kartu, dan otomatis deploy ulang tiap push ke `m
 4. Klik **Deploy**. Situs aktif di `https://<nama-proyek>.ethiodeploy.app`.
 
 Catatan: plan Free tidur setelah 30 menit tanpa pengunjung (pengunjung berikutnya menunggu beberapa detik), RAM 256 MB, dan data SQLite hilang tiap deploy. Untuk data permanen, tambahkan addon MySQL (gratis 512 MB) lalu isi env `DB_CONNECTION=mysql` dan `DB_URL=<connection URL dari addon>`.
+
+## Batasan
+
+### Yang sudah diuji
+- Deploy otomatis dari GitHub ke EthioDeploy berhasil, situs live di https://sistem-pelaporan.ethiodeploy.app.
+- Halaman login tampil. Login admin lewat curl berhasil masuk ke dashboard admin.
+- Addon MySQL terpasang. Tabel-tabel aplikasi (users, pengaduan, kategori_kerusakan, dll.) sudah dibuat.
+
+### Yang belum diuji
+- Fitur lewat browser belum dicoba satu per satu: buat/edit pengaduan, upload bukti, laporan/rekap, ekspor, dan ganti password.
+- Data tetap setelah deploy ulang belum dibuktikan dengan deploy kedua. Kode sudah diatur agar password dan pengaduan tidak di-reset.
+- Tampilan hanya dicek di halaman login. Halaman lain belum dicek visual.
+- Belum diuji di iPhone. Pengujian baru di Chrome dan Android.
+- Muat pertama setelah aplikasi tidur (30 menit tidak dipakai) belum diukur.
+- Rekap dibatasi paling banyak 500 karyawan.
+
+### Catatan internet
+- Semua fitur butuh internet. Aplikasi ini berbentuk web dan tidak bisa dipakai tanpa internet.
