@@ -2,6 +2,59 @@
 
 Aplikasi web manajemen pengaduan fasilitas sekolah berbasis Laravel — memfasilitasi siswa untuk melaporkan kerusakan sarana lengkap dengan bukti foto, memantau status tindak lanjut secara real-time, serta membantu petugas dan admin mengelola rekapitulasi perbaikan.
 
+## Masalah
+
+Sebelum ada aplikasi ini, laporan kerusakan sarana sekolah dilakukan secara manual (lisan, WhatsApp, atau kertas). Akibatnya:
+
+- Laporan sulit dilacak dan sering hilang.
+- Tidak ada status tindak lanjut yang jelas (menunggu / sedang diproses / selesai).
+- Tidak ada bukti foto yang menyertai laporan.
+- Admin sulit mengelola dan merekapitulasi laporan secara efisien.
+- Tidak ada cara bagi siswa atau guru untuk melihat status pengaduan mereka secara mandiri.
+
+## Fitur
+
+### 1. Autentikasi berbasis peran
+- Halaman login dengan input email / NIS / NIP.
+- Peran: Admin, Guru, Siswa, Petugas.
+- Setelah login, pengguna diarahkan ke dashboard sesuai peran masing-masing.
+
+### 2. Dashboard Admin
+- Menampilkan ringkasan pengaduan: Total, Pending, Approved/Diproses, Selesai.
+- Daftar pengaduan pending terbaru.
+- Grafik pengaduan per bulan.
+
+### 3. Data Master (hanya Admin)
+- Kelola data pengguna (tambah, edit, nonaktifkan).
+- Kelola kategori kerusakan.
+- Kelola lokasi/ruangan.
+
+### 4. Dashboard Pelapor (Siswa / Guru / Petugas)
+- Menampilkan status pengaduan sendiri: Pending, Sedang Diproses, Selesai.
+- Riwayat pengaduan dengan fitur pencarian dan filter tanpa memuat ulang halaman (client-side + server-side search).
+- Tombol ajukan pengaduan baru.
+
+### 5. Form pengaduan
+- Pilih lokasi/ruangan.
+- Pilih kategori kerusakan.
+- Deskripsi kerusakan.
+- Upload foto bukti (JPG/PNG, maks 2MB).
+- Status awal otomatis: Pending.
+
+### 6. Verifikasi Pengaduan (hanya Admin)
+- Admin dapat melihat dan memverifikasi pengaduan.
+- Status dapat diubah: Approved / Diproses / Selesai / Ditolak.
+
+### 7. Pencarian dan filter
+- Pencarian sisi klien (client-side) untuk preview.
+- Pencarian sisi server (server-side) dengan debounce 300 ms.
+- Filter berdasarkan status.
+
+### 8. Penanganan error
+- Menampilkan pesan "Gagal Memuat Data" jika server bermasalah.
+- Tombol "Coba Lagi" untuk retry.
+- Halaman kosong yang ramah pengguna jika data tidak ada.
+
 ## Tech Stack
 - PHP 8.2 & Laravel 12 (Backend & Validasi)
 - Blade Template & Tailwind CSS (Frontend Responsif)
